@@ -10,7 +10,7 @@ over the STEP file it wrote. What opens is the solid, without its feature tree.
 
 1. Download [MitCad](https://github.com/mitcad/Mitcad/releases) 0.99 or newer. The portable ZIP is enough.
 2. Download the ZIP for your system from the [releases](../../releases/latest).
-3. In Mendy CAD (0.22.1 or newer): **Options > Plugins > Install from File...**
+3. In Mendy CAD (0.22.1 or newer): **Tools > Options > Plugins > Install from File...**
 4. Tell the plugin where MitCad is, if it is not on the PATH or in the usual folder (see below).
 
 Then open the file with **File > Open**.
