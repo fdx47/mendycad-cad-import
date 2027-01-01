@@ -1,0 +1,28 @@
+{
+  "programs": {
+    "mitcad": ["mitcad-cli", "%LOCALAPPDATA%/Programs/MitCad*/bin/mitcad-cli.exe", "%ProgramFiles%/MitCad*/bin/mitcad-cli.exe"],
+    "solidcraft": ["solidcraft-cli", "%LOCALAPPDATA%/Programs/SolidCraft*/solidcraft-cli.exe", "%ProgramFiles%/SolidCraft*/solidcraft-cli.exe"]
+  },
+  "timeout_s": 300,
+  "notes": [": missing", ": failed"],
+  "formats": {
+    "mitcad": [[["{mitcad}", "export", "{input}", "{output}"]]],
+    "sc": [
+      [["{solidcraft}", "run", "--in", "{input}", "--out", "{output}", "--quiet"]],
+      [["{mitcad}", "import-solidcraft", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]
+    ],
+    "solidcraft": "sc",
+    "sldprt": [[["{mitcad}", "import-sldprt", "{input}", "--no-history", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "sldasm": "sldprt",
+    "x_t": [[["{mitcad}", "import-xt", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "x_b": "x_t",
+    "par": [[["{mitcad}", "import-par", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "ipt": [[["{mitcad}", "import-ipt", "{input}", "--bodies-only", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "iam": [[["{mitcad}", "import-iam", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "f3d": [[["{mitcad}", "import-f3d", "{input}", "--bodies-only", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "fcstd": [[["{mitcad}", "import-fcstd", "{input}", "--bodies-only", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "3dm": [[["{mitcad}", "import-3dm", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "igs": [[["{mitcad}", "import", "{input}", "--save", "{temp}"], ["{mitcad}", "export", "{temp}", "{output}"]]],
+    "iges": "igs"
+  }
+}

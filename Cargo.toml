@@ -1,0 +1,12 @@
+[package]
+name = "cad-import"
+version = "0.1.2"
+edition = "2021"
+license = "MIT"
+description = "CAD Import: a plugin of Mendy CAD that opens files of other CAD programs with converters that can be replaced"
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+strip = true

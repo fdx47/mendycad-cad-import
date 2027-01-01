@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, system: windows }
+          - { os: ubuntu-latest, system: linux }
+          - { os: macos-latest, system: macos }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - run: python3 package.py ${{ matrix.system }} dist || python package.py ${{ matrix.system }} dist
+        shell: bash
+      - run: gh release create "$GITHUB_REF_NAME" --title "CAD Import ${GITHUB_REF_NAME#v}" --generate-notes || true
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }

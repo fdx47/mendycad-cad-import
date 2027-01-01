@@ -1,0 +1,20 @@
+{
+  "name": "CAD Import",
+  "version": "0.1.2",
+  "author": "MisterCesar",
+  "about": "Opens designs of SolidCraft, MitCad, SolidWorks, Inventor, Parasolid, Solid Edge, Fusion, FreeCAD and Rhino as STEP, with the program that is installed on this computer. A newer version of that program is used without changing the plugin.",
+  "mendy": "0.22.1",
+  "run": ["cad-import"],
+  "permissions": { "network": false, "about": "Runs the command line programs named in converters.json (mitcad-cli, solidcraft-cli) to convert the file." },
+  "formats": [
+    { "id": "solidcraft", "name": "SolidCraft Design", "extensions": ["sc", "solidcraft"], "import": true },
+    { "id": "mitcad", "name": "MitCad Design", "extensions": ["mitcad"], "import": true },
+    { "id": "solidworks", "name": "SolidWorks Part or Assembly", "extensions": ["sldprt", "sldasm"], "import": true },
+    { "id": "inventor", "name": "Inventor Part or Assembly", "extensions": ["ipt", "iam"], "import": true },
+    { "id": "parasolid", "name": "Parasolid", "extensions": ["x_t", "x_b"], "import": true },
+    { "id": "solidedge", "name": "Solid Edge Part", "extensions": ["par"], "import": true },
+    { "id": "fusion", "name": "Fusion Design", "extensions": ["f3d"], "import": true },
+    { "id": "freecad", "name": "FreeCAD Document", "extensions": ["fcstd"], "import": true },
+    { "id": "rhino", "name": "Rhino Model", "extensions": ["3dm"], "import": true }
+  ]
+}
